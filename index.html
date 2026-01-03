@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Key Free Tool Duy Khang</title>
+
+<style>
+body{
+  font-family: Arial;
+  background: linear-gradient(135deg,#111,#333);
+  color: white;
+  text-align: center;
+  padding-top: 80px;
+}
+.box{
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 14px;
+  width: 420px;
+  margin: auto;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+}
+.key{
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background: black;
+  padding: 10px;
+  border-radius: 10px;
+}
+small{color:#ccc;}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+  <h2>🔐 Key Free — Duy Khang Tool</h2>
+  <p>Key của bạn hôm nay là:</p>
+  <div class="key" id="key"></div>
+  <br>
+  <small>Key sẽ tự đổi hàng ngày — mỗi ngày chỉ được 1 key</small>
+</div>
+
+<script>
+const allow = "link4m.com";
+if(!document.referrer.includes(allow)){
+document.body.innerHTML="<h2 style='color:white;text-align:center;margin-top:60px'>❌ Bạn phải vượt link hợp lệ mới lấy được key!</h2>";
+}
+
+const SECRET = "DUYKhangVIP";
+
+function taoKey(){
+    let t = new Date();
+    let d = t.getDate();
+    let m = t.getMonth()+1;
+    let y = t.getFullYear();
+    let s = d+"-"+m+"-"+y+SECRET;
+
+    let h=0;
+    for(let i=0;i<s.length;i++){
+        h=(h*31+s.charCodeAt(i))%1000000000;
+    }
+    return "DK-"+String(h).padStart(8,"0");
+}
+
+document.getElementById("key").innerText = taoKey();
+</script>
+
+</body>
+</html>
