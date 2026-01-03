@@ -2,24 +2,26 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Key Free Tool Duy Khang</title>
+<title>Key Free — Duy Khang Tool</title>
 
 <style>
 body{
   font-family: Arial;
-  background: linear-gradient(135deg,#111,#333);
+  background: linear-gradient(135deg,#0f0f0f,#222);
   color: white;
   text-align: center;
   padding-top: 80px;
 }
+
 .box{
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.08);
   padding: 25px;
   border-radius: 14px;
   width: 420px;
   margin: auto;
-  box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+  box-shadow: 0px 0px 20px rgba(0,0,0,0.6);
 }
+
 .key{
   margin-top: 20px;
   font-size: 22px;
@@ -29,7 +31,17 @@ body{
   padding: 10px;
   border-radius: 10px;
 }
-small{color:#ccc;}
+
+.admin{
+  background:#222;
+  padding:8px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+small{
+  color:#ccc;
+}
 </style>
 
 </head>
@@ -37,35 +49,36 @@ small{color:#ccc;}
 
 <div class="box">
   <h2>🔐 Key Free — Duy Khang Tool</h2>
-  <p>Key của bạn hôm nay là:</p>
+
+  <p>Key miễn phí hôm nay:</p>
+
   <div class="key" id="key"></div>
+
+  <div class="admin">
+    👑 <b>Admin Key:</b> kaizdev1
+  </div>
+
   <br>
-  <small>Key sẽ tự đổi hàng ngày — mỗi ngày chỉ được 1 key</small>
+  <small>Key sẽ tự đổi theo ngày — f5 cũng không đổi</small>
 </div>
 
 <script>
-const allow = "link4m.com";
-if(!document.referrer.includes(allow)){
-document.body.innerHTML="<h2 style='color:white;text-align:center;margin-top:60px'>❌ Bạn phải vượt link hợp lệ mới lấy được key!</h2>";
-}
 
+// ====== SECRET (đổi cái này → key khác liền) ======
 const SECRET = "DUYKhangVIP";
 
+// ====== TẠO KEY THEO NGÀY ======
 function taoKey(){
     let t = new Date();
-    let d = t.getDate();
-    let m = t.getMonth()+1;
-    let y = t.getFullYear();
-    let s = d+"-"+m+"-"+y+SECRET;
-
-    let h=0;
-    for(let i=0;i<s.length;i++){
-        h=(h*31+s.charCodeAt(i))%1000000000;
-    }
-    return "DK-"+String(h).padStart(8,"0");
+    let key = "DUYKHANG-" + 
+              t.getFullYear() + 
+              ("0"+(t.getMonth()+1)).slice(-2) + 
+              ("0"+t.getDate()).slice(-2);
+    return key;
 }
 
 document.getElementById("key").innerText = taoKey();
+
 </script>
 
 </body>
